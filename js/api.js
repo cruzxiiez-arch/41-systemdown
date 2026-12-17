@@ -1,5 +1,5 @@
 // ★ แก้บรรทัดนี้บรรทัดเดียว: วาง URL ของ Apps Script (ลงท้ายด้วย /exec)
-const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuouNqGh9tSmh03e-5DVz2_7adSk3-q6KL8mWGH8jdHJGrinr7-db1QGztcGU_iHFnL-74HowM-Dko0KQ0i3I3mENtPehti9UvdO8_bF2bcPl1ak6QofD33mjnJdJz7CswbwPY6AC5uhP3MdbuBv97VeVz6kR6MfOodIjrjUOU0BB4et9KRNyUExa6YpElvxJ43W0qrz0bi5IQQuaj3pfdEyEgIqeTE0Gi5hQBWFQefb_2uUvQxIeO2NYFZl4MwiCusCttuxNER4XEEsJQrwL9n_6ArAaA&lib=MlJ7IxUg4-9_HztFMKVhe373qLGnIOH_g';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyBQa47TLsKq36GzbIovLo9Rtb7LnM1ttvCtTP7W2_DA2ZBmW373pI6rzlaifrv9l7C/exec';
 
 const IN_ADMIN = location.pathname.includes('/admin/');
 
