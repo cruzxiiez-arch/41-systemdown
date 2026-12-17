@@ -4,14 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ประวัติการยืมคืน - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
+    <div class="hero-top">
+      <div>
+        <h2>ประวัติ <em>ยืม-คืน</em></h2>
+        <p>ทุกรายการที่คุณเคยยืม</p>
+      </div>
+      <div class="hero-state"><strong id="total">-</strong><p>รายการ</p></div>
+    </div>
     <div class="card">
-      <h1>ประวัติการยืม-คืน</h1>
       <div id="msg"></div>
       <table><thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>วันที่คืน</th></tr></thead><tbody><tr><td colspan="4">กำลังโหลด...</td></tr></tbody></table>
     </div>
@@ -20,7 +26,9 @@
   <script>
     requireLogin();
     run(async () => {
-      fillTable(await api('myLoans'), l => [l.title, fmt(l.borrowDate), fmt(l.dueDate),
+      const items = await api('myLoans');
+      document.getElementById('total').textContent = items.length;
+      fillTable(items, l => [l.title, fmt(l.borrowDate), fmt(l.dueDate),
         l.returnDate ? fmt(l.returnDate) : badge('ยังไม่คืน', 'busy')]);
     });
   </script>

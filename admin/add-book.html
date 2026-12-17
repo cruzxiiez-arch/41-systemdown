@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>เพิ่มหนังสือ - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=3">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
-    <div class="card narrow">
+    <section class="split">
+      <div class="intro">
+        <h2>เพิ่ม <em>หนังสือ</em></h2>
+        <p>เติมหนังสือเล่มใหม่เข้าสู่ชั้น</p>
+        <div class="deco" aria-hidden="true"><div class="cover c2">เปิดโลก<br>ความรู้</div><div class="cover c1">อ่านได้<br>ไม่รู้จบ</div><div class="cover c3">ยืมง่าย<br>คืนสะดวก</div></div>
+      </div>
+      <div class="card">
       <h1>เพิ่มรายการหนังสือ</h1>
       <form>
         <label for="bookId">รหัสหนังสือ (เช่น B006)</label>
@@ -24,7 +30,8 @@
         <button>เพิ่มหนังสือ</button>
       </form>
       <div id="msg"></div>
-    </div>
+      </div>
+    </section>
   </main>
   <script src="../js/api.js"></script>
   <script>

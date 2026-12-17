@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>เข้าสู่ระบบ - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
-    <div class="card narrow">
+    <section class="split">
+      <div class="intro">
+        <h2>ห้องสมุด <em>ออนไลน์</em></h2>
+        <p>ค้นหา ยืม และคืนหนังสือได้ในที่เดียว</p>
+        <div class="deco" aria-hidden="true"><div class="cover c2">เปิดโลก<br>ความรู้</div><div class="cover c1">อ่านได้<br>ไม่รู้จบ</div><div class="cover c3">ยืมง่าย<br>คืนสะดวก</div></div>
+      </div>
+      <div class="card">
       <h1>เข้าสู่ระบบสมาชิก</h1>
       <form>
         <label for="email">อีเมล</label>
@@ -22,7 +28,8 @@
       <div id="msg"></div>
       <p>ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิก</a></p>
       <p><a href="admin/login.html">สำหรับผู้ดูแลระบบ</a></p>
-    </div>
+      </div>
+    </section>
   </main>
   <script src="js/api.js"></script>
   <script>

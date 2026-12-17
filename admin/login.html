@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ผู้ดูแลระบบ - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=3">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
-    <div class="card narrow">
+    <section class="split">
+      <div class="intro">
+        <h2>ระบบ <em>ผู้ดูแล</em></h2>
+        <p>จัดการสมาชิกและรายการหนังสือ</p>
+        <div class="deco" aria-hidden="true"><div class="cover c2">เปิดโลก<br>ความรู้</div><div class="cover c1">อ่านได้<br>ไม่รู้จบ</div><div class="cover c3">ยืมง่าย<br>คืนสะดวก</div></div>
+      </div>
+      <div class="card">
       <h1>เข้าสู่ระบบผู้ดูแล</h1>
       <form>
         <label for="email">อีเมล</label>
@@ -21,7 +27,8 @@
       </form>
       <div id="msg"></div>
       <p><a href="../index.html">กลับหน้าสมาชิก</a></p>
-    </div>
+      </div>
+    </section>
   </main>
   <script src="../js/api.js"></script>
   <script>

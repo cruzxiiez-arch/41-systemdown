@@ -4,14 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ข้อมูลสมาชิก - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=3">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
+    <div class="hero-top">
+      <div>
+        <h2>ข้อมูล <em>สมาชิก</em></h2>
+        <p>ผู้ที่สมัครใช้งานระบบ</p>
+      </div>
+      <div class="hero-state"><strong id="total">-</strong><p>รายการ</p></div>
+    </div>
     <div class="card">
-      <h1>ข้อมูลสมาชิก</h1>
       <div id="msg"></div>
       <table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>สิทธิ์</th><th>วันที่สมัคร</th></tr></thead><tbody><tr><td colspan="4">กำลังโหลด...</td></tr></tbody></table>
     </div>
@@ -20,7 +26,9 @@
   <script>
     requireLogin('admin');
     run(async () => {
-      fillTable(await api('listMembers'), m => [m.name, m.email, m.role, fmt(m.createdAt)]);
+      const items = await api('listMembers');
+      document.getElementById('total').textContent = items.length;
+      fillTable(items, m => [m.name, m.email, m.role, fmt(m.createdAt)]);
     });
   </script>
 </body>
