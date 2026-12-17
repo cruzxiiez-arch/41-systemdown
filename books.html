@@ -4,38 +4,110 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>รายการหนังสือ - ระบบยืมคืนหนังสือ</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
   <header>ระบบยืม-คืนหนังสือ</header>
   <nav></nav>
   <main>
-    <div class="card">
-      <h1>รายการหนังสือทั้งหมด</h1>
+    <div id="msg">กำลังโหลด...</div>
+    <section id="hero" hidden>
+      <div class="hero-top">
+        <div><h2 id="title"></h2><p id="author"></p></div>
+        <div class="hero-state"><strong id="state"></strong><p>สถานะของเล่มนี้</p></div>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="arrows">
+        <button id="prev" aria-label="เล่มก่อนหน้า">←</button>
+        <button id="next" aria-label="เล่มถัดไป">→</button>
+      </div>
+      <div class="tiles">
+        <div class="tile"><b id="code"></b><span>รหัสหนังสือ</span></div>
+        <div class="tile"><b id="category"></b><span>หมวดหมู่</span></div>
+        <div class="tile"><b>7 วัน</b><span>ระยะเวลายืม</span></div>
+        <div class="tile"><b id="count"></b><span>เล่มที่ว่าง / ทั้งหมด</span></div>
+        <div class="tile" id="action"></div>
+      </div>
+    </section>
+    <div class="shelf-head">
+      <h1>หนังสือทั้งหมด</h1>
       <input id="search" placeholder="ค้นหาชื่อหนังสือหรือผู้แต่ง">
-      <div id="msg"></div>
-      <table><thead><tr><th>รหัส</th><th>ชื่อหนังสือ</th><th>ผู้แต่ง</th><th>หมวดหมู่</th><th>สถานะ</th></tr></thead><tbody><tr><td colspan="5">กำลังโหลด...</td></tr></tbody></table>
     </div>
+    <div class="shelf" id="shelf"></div>
   </main>
   <script src="js/api.js"></script>
   <script>
     requireLogin();
-    run(async () => {
-      const books = await api('listBooks');
-      const search = document.getElementById('search');
-      const render = () => {
-        const q = search.value.toLowerCase();
-        fillTable(books.filter(b => (b.title + b.author).toLowerCase().includes(q)), b => {
-          let status = badge('ถูกยืมแล้ว', 'busy');
-          if (b.status === 'available') {
-            status = el('a', badge('ว่าง สามารถยืมได้', 'ok'));
-            status.href = 'borrow.html?id=' + encodeURIComponent(b.id);
-          }
-          return [b.id, b.title, b.author, b.category, status];
-        });
+    const COLORS = ['#c4252c', '#1d3f73', '#1f6f5c', '#b7791f', '#2b2d2f', '#6b3fa0'];
+    const $ = id => document.getElementById(id);
+    let books = [], current = 0;
+
+    // ปกหนังสือวาดด้วย CSS สีตามหมวดหมู่
+    function cover(book, extra) {
+      const box = el('div', el('span', book.title));
+      box.className = 'cover ' + (extra || '');
+      box.append(el('small', book.author));
+      const n = [...book.category].reduce((sum, c) => sum + c.charCodeAt(0), 0);
+      box.style.background = COLORS[n % COLORS.length];
+      return box;
+    }
+
+    function status(book) {
+      return book.status === 'available' ? badge('ว่าง สามารถยืมได้', 'ok') : badge('ถูกยืมแล้ว', 'busy');
+    }
+
+    function showBook(i) {
+      current = (i + books.length) % books.length;
+      const b = books[current];
+      $('title').textContent = b.title;
+      $('author').textContent = 'ผู้แต่ง: ' + b.author;
+      $('state').textContent = b.status === 'available' ? 'ว่าง' : 'ถูกยืมแล้ว';
+      $('state').style.color = b.status === 'available' ? '#146c2e' : '#d3232a';
+      $('code').textContent = b.id;
+      $('category').textContent = b.category;
+
+      const side = offset => {
+        const c = cover(books[(current + offset + books.length) % books.length], 'side');
+        c.onclick = () => showBook(current + offset);
+        return c;
       };
-      search.oninput = render;
-      render();
+      $('stage').replaceChildren(...(books.length > 2 ? [side(-1), cover(b), side(1)] : [cover(b)]));
+
+      let action = el('b', 'ยังยืมไม่ได้');
+      if (b.status === 'available') {
+        action = el('a', 'ยืมเล่มนี้');
+        action.className = 'btn';
+        action.href = 'borrow.html?id=' + encodeURIComponent(b.id);
+      }
+      $('action').replaceChildren(action);
+    }
+
+    function renderShelf() {
+      const q = $('search').value.toLowerCase();
+      const found = books.filter(b => (b.title + b.author).toLowerCase().includes(q));
+      $('shelf').replaceChildren(...found.map(b => {
+        const card = el('div', cover(b));
+        card.className = 'book';
+        card.tabIndex = 0;
+        card.append(el('b', b.title), el('p', b.id + ' · ' + b.author), status(b));
+        card.onclick = () => { showBook(books.indexOf(b)); $('hero').scrollIntoView({ behavior: 'smooth' }); };
+        card.onkeydown = e => { if (e.key === 'Enter') card.click(); };
+        return card;
+      }));
+      if (!found.length) $('shelf').append(el('p', 'ไม่พบหนังสือ'));
+    }
+
+    $('prev').onclick = () => showBook(current - 1);
+    $('next').onclick = () => showBook(current + 1);
+    $('search').oninput = renderShelf;
+
+    run(async () => {
+      books = await api('listBooks');
+      $('msg').textContent = '';
+      $('count').textContent = books.filter(b => b.status === 'available').length + ' / ' + books.length;
+      $('hero').hidden = !books.length;
+      if (books.length) showBook(0);
+      renderShelf();
     });
   </script>
 </body>
