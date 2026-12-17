@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คืนหนังสือ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card">
+      <h1>คืนหนังสือ</h1>
+      <div id="msg"></div>
+      <table><thead><tr><th>ชื่อหนังสือ</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th></th></tr></thead><tbody><tr><td colspan="4">กำลังโหลด...</td></tr></tbody></table>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    requireLogin();
+    async function load() {
+      const loans = (await api('myLoans')).filter(l => !l.returnDate);
+      fillTable(loans, l => {
+        const button = el('button', 'คืน');
+        button.onclick = () => {
+          if (!confirm('ยืนยันคืน "' + l.title + '"?')) return;
+          run(async () => {
+            await api('returnBook', { loanId: l.loanId });
+            show('คืนหนังสือเรียบร้อย');
+            await load();
+          }, button);
+        };
+        return [l.title, fmt(l.borrowDate), fmt(l.dueDate), button];
+      });
+    }
+    run(load);
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เข้าสู่ระบบ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card narrow">
+      <h1>เข้าสู่ระบบสมาชิก</h1>
+      <form>
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" required>
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" required>
+        <button>เข้าสู่ระบบ</button>
+      </form>
+      <div id="msg"></div>
+      <p>ยังไม่มีบัญชี? <a href="register.html">สมัครสมาชิก</a></p>
+      <p><a href="admin/login.html">สำหรับผู้ดูแลระบบ</a></p>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.querySelector('form');
+    const val = id => document.getElementById(id).value;
+    form.onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        const user = await api('login', { email: val('email'), password: val('password') });
+        sessionStorage.setItem('token', user.token);
+        sessionStorage.setItem('name', user.name);
+        sessionStorage.setItem('role', user.role);
+        location.href = 'books.html';
+      }, form.querySelector('button'));
+    };
+  </script>
+</body>
+</html>

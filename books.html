@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>รายการหนังสือ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card">
+      <h1>รายการหนังสือทั้งหมด</h1>
+      <input id="search" placeholder="ค้นหาชื่อหนังสือหรือผู้แต่ง">
+      <div id="msg"></div>
+      <table><thead><tr><th>รหัส</th><th>ชื่อหนังสือ</th><th>ผู้แต่ง</th><th>หมวดหมู่</th><th>สถานะ</th></tr></thead><tbody><tr><td colspan="5">กำลังโหลด...</td></tr></tbody></table>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    requireLogin();
+    run(async () => {
+      const books = await api('listBooks');
+      const search = document.getElementById('search');
+      const render = () => {
+        const q = search.value.toLowerCase();
+        fillTable(books.filter(b => (b.title + b.author).toLowerCase().includes(q)), b => {
+          let status = badge('ถูกยืมแล้ว', 'busy');
+          if (b.status === 'available') {
+            status = el('a', badge('ว่าง สามารถยืมได้', 'ok'));
+            status.href = 'borrow.html?id=' + encodeURIComponent(b.id);
+          }
+          return [b.id, b.title, b.author, b.category, status];
+        });
+      };
+      search.oninput = render;
+      render();
+    });
+  </script>
+</body>
+</html>

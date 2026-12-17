@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ผู้ดูแลระบบ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card narrow">
+      <h1>เข้าสู่ระบบผู้ดูแล</h1>
+      <form>
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" required>
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" required>
+        <button>เข้าสู่ระบบ</button>
+      </form>
+      <div id="msg"></div>
+      <p><a href="../index.html">กลับหน้าสมาชิก</a></p>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    const form = document.querySelector('form');
+    const val = id => document.getElementById(id).value;
+    form.onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        const user = await api('login', { email: val('email'), password: val('password') });
+        if (user.role !== 'admin') throw new Error('บัญชีนี้ไม่ใช่ผู้ดูแลระบบ');
+        sessionStorage.setItem('token', user.token);
+        sessionStorage.setItem('name', user.name);
+        sessionStorage.setItem('role', user.role);
+        location.href = 'members.html';
+      }, form.querySelector('button'));
+    };
+  </script>
+</body>
+</html>

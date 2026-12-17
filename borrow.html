@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ยืมหนังสือ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card narrow">
+      <h1>ยืมหนังสือ</h1>
+      <form>
+        <label for="book">เลือกหนังสือที่ว่าง</label>
+        <select id="book" required></select>
+        <p id="due"></p>
+        <button>ยืนยันการยืม</button>
+      </form>
+      <div id="msg"></div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    requireLogin();
+    const select = document.getElementById('book');
+    const form = document.querySelector('form');
+    document.getElementById('due').textContent = 'กำหนดคืน: ' + fmt(Date.now() + 7 * 86400000);
+
+    async function load() {
+      const books = (await api('listBooks')).filter(b => b.status === 'available');
+      select.replaceChildren(...books.map(b => new Option(b.id + ' - ' + b.title, b.id)));
+      if (!books.length) select.append(new Option('ไม่มีหนังสือว่าง', ''));
+      const wanted = new URLSearchParams(location.search).get('id');
+      if (books.some(b => b.id === wanted)) select.value = wanted;
+    }
+    run(load);
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        const result = await api('borrow', { bookId: select.value });
+        show('ยืมสำเร็จ กรุณาคืนภายใน ' + fmt(result.dueDate));
+        await load();
+      }, form.querySelector('button'));
+    };
+  </script>
+</body>
+</html>

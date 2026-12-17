@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เพิ่มหนังสือ - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card narrow">
+      <h1>เพิ่มรายการหนังสือ</h1>
+      <form>
+        <label for="bookId">รหัสหนังสือ (เช่น B006)</label>
+        <input id="bookId" type="text" required>
+        <label for="title">ชื่อหนังสือ</label>
+        <input id="title" type="text" required>
+        <label for="author">ผู้แต่ง</label>
+        <input id="author" type="text" required>
+        <label for="category">หมวดหมู่</label>
+        <input id="category" type="text" required>
+        <button>เพิ่มหนังสือ</button>
+      </form>
+      <div id="msg"></div>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    requireLogin('admin');
+    const form = document.querySelector('form');
+    const val = id => document.getElementById(id).value;
+    form.onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        await api('addBook', { bookId: val('bookId'), title: val('title'), author: val('author'), category: val('category') });
+        form.reset();
+        show('เพิ่มหนังสือเรียบร้อย');
+      }, form.querySelector('button'));
+    };
+  </script>
+</body>
+</html>

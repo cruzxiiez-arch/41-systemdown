@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สมัครสมาชิก - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card narrow">
+      <h1>สมัครสมาชิก</h1>
+      <form>
+        <label for="name">ชื่อ-นามสกุล</label>
+        <input id="name" type="text" required>
+        <label for="email">อีเมล</label>
+        <input id="email" type="email" required>
+        <label for="password">รหัสผ่าน</label>
+        <input id="password" type="password" required>
+        <label for="confirm">ยืนยันรหัสผ่าน</label>
+        <input id="confirm" type="password" required>
+        <button>สมัครสมาชิก</button>
+      </form>
+      <div id="msg"></div>
+      <p>มีบัญชีแล้ว? <a href="index.html">เข้าสู่ระบบ</a></p>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script>
+    const form = document.querySelector('form');
+    const val = id => document.getElementById(id).value;
+    form.onsubmit = e => {
+      e.preventDefault();
+      run(async () => {
+        if (val('password') !== val('confirm')) throw new Error('รหัสผ่านไม่ตรงกัน');
+        await api('register', { name: val('name'), email: val('email'), password: val('password') });
+        form.reset();
+        show('สมัครสำเร็จ กรุณาเข้าสู่ระบบ');
+      }, form.querySelector('button'));
+    };
+  </script>
+</body>
+</html>

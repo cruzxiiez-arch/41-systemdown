@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หนังสือที่ถูกยืม - ระบบยืมคืนหนังสือ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>ระบบยืม-คืนหนังสือ</header>
+  <nav></nav>
+  <main>
+    <div class="card">
+      <h1>รายการหนังสือที่ถูกยืม</h1>
+      <div id="msg"></div>
+      <table><thead><tr><th>ชื่อหนังสือ</th><th>ผู้ยืม</th><th>วันที่ยืม</th><th>กำหนดคืน</th><th>สถานะ</th></tr></thead><tbody><tr><td colspan="5">กำลังโหลด...</td></tr></tbody></table>
+    </div>
+  </main>
+  <script src="../js/api.js"></script>
+  <script>
+    requireLogin('admin');
+    run(async () => {
+      fillTable(await api('listBorrowed'), l => [l.title, l.member, fmt(l.borrowDate), fmt(l.dueDate),
+        new Date(l.dueDate) < new Date() ? badge('เกินกำหนด', 'busy') : badge('กำลังยืม', 'ok')]);
+    });
+  </script>
+</body>
+</html>
